@@ -10,8 +10,6 @@ import {
     SUBSCRIPTION_STATUS,
     SUBSCRIPTION_CATEGORIES,
 } from '../constants/subscription.constants.js';
-import { validateSubscriptionInput } from '../validators/subscription.validator.js';
-
 /**
  * Subscription Saver Service
  * Scans only stage candidates. Approval is the only path to an active subscription.
@@ -493,7 +491,7 @@ export const saveEmailSubscriptions = async (parsedEmails, userId) => {
     return { saved: 0, message: 'Legacy format not supported in V2' };
 };
 
-export { mapToSubscription, findExisting };
+export { findExisting };
 
 export class CandidateReviewError extends Error {
     constructor(status, message, details = {}) {
